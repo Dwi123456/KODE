@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Link Antar Section</title>
+</head>
+<body>
+<ol>
+<li><a href="#C1">Jump to Chapter 1</a></li>
+<li><a href="#C2">Jump to Chapter 2</a></li>
+<li><a href="#C3">Jump to Chapter 3</a></li>
+</ol>
+<h2 id="C1">Chapter 1</h2>
+<p>
+text paragraph...
+</p>
+<h2 id="C2">Chapter 2</h2>
+<p>
+text paragraph...
+</p>
+<h2 id="C3">Chapter 3</h2>
+<p>
+text paragraph...
+</p>
+</body>
+</html>
