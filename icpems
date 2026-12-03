@@ -1,0 +1,135 @@
+"""
+=====================================================================
+ SIMULASI ENERGY MANAGEMENT SYSTEM (EMS)
+ Integrasi: Panel Surya (PV) + Baterai + Kontrol Beban (Load Control)
+ Tugas: Smart Integration System - Informatics Engineering Group
+=====================================================================
+
+Deskripsi singkat:
+Program ini mensimulasikan operasi EMS selama 24 jam, yaitu:
+1. Membangkitkan profil daya PV (mengikuti pola matahari harian)
+2. Membangkitkan profil kebutuhan beban (load)
+3. Menjalankan LOGIKA KONTROL EMS untuk mengatur aliran energi antara
+   PV, baterai, beban, dan grid (PLN) berdasarkan kondisi real-time
+4. Menampilkan hasil dalam bentuk dashboard grafik sederhana
+
+Logika kontrol yang digunakan (rule-based control):
+  - Jika PV > Beban  -> kelebihan daya dipakai mengisi baterai (charge)
+                         jika baterai sudah penuh -> ekspor ke grid
+  - Jika PV < Beban   -> kekurangan daya diambil dari baterai (discharge)
+                         jika baterai sudah kosong -> impor dari grid
+"""
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# ---------------------------------------------------------------
+# 1. PARAMETER SISTEM (silakan diubah sesuai kebutuhan tugas)
+# ---------------------------------------------------------------
+HOURS = 24                     # simulasi 1 hari penuh (24 jam)
+PV_PEAK_KW = 5.0                # kapasitas puncak panel PV (kW)
+BATTERY_CAPACITY_KWH = 10.0     # kapasitas total baterai (kWh)
+BATTERY_SOC_MIN = 0.2           # batas minimum SOC (20%) - menjaga umur baterai
+BATTERY_SOC_MAX = 1.0           # batas maksimum SOC (100%)
+BATTERY_SOC_INIT = 0.5          # SOC awal (50%)
+CHARGE_EFFICIENCY = 0.95        # efisiensi pengisian baterai
+DISCHARGE_EFFICIENCY = 0.95     # efisiensi pengosongan baterai
+
+# ---------------------------------------------------------------
+# 2. PROFIL PV (pembangkitan energi surya sepanjang hari)
+#    Mengikuti kurva seperti gelombang sinus, hanya aktif jam 06:00-18:00
+# ---------------------------------------------------------------
+t = np.arange(HOURS)
+pv_profile = np.zeros(HOURS)
+for h in range(HOURS):
+    if 6 <= h <= 18:
+        pv_profile[h] = PV_PEAK_KW * np.sin(np.pi * (h - 6) / 12)
+pv_profile = np.clip(pv_profile, 0, None)
+
+# ---------------------------------------------------------------
+# 3. PROFIL BEBAN (load) -> dibuat 2 puncak: pagi & malam (pola rumah tangga)
+# ---------------------------------------------------------------
+load_profile = (
+    1.5
+    + 1.5 * np.exp(-((t - 7) ** 2) / 4)     # puncak pagi jam 07:00
+    + 2.5 * np.exp(-((t - 19) ** 2) / 6)    # puncak malam jam 19:00
+)
+
+# ---------------------------------------------------------------
+# 4. LOGIKA KONTROL EMS (inti dari "Control Logic Explanation")
+# ---------------------------------------------------------------
+soc = np.zeros(HOURS + 1)
+soc[0] = BATTERY_SOC_INIT
+battery_power = np.zeros(HOURS)   # + = charge, - = discharge
+grid_power = np.zeros(HOURS)      # + = impor dari grid, - = ekspor ke grid
+
+for h in range(HOURS):
+    net_power = pv_profile[h] - load_profile[h]   # surplus (+) / defisit (-)
+    soc_kwh = soc[h] * BATTERY_CAPACITY_KWH
+
+    if net_power >= 0:
+        # --- KASUS 1: PV surplus -> coba isi baterai dulu ---
+        max_charge_kwh = (BATTERY_SOC_MAX * BATTERY_CAPACITY_KWH - soc_kwh)
+        charge_kwh = min(net_power * CHARGE_EFFICIENCY, max_charge_kwh)
+        battery_power[h] = charge_kwh
+        soc[h + 1] = soc[h] + charge_kwh / BATTERY_CAPACITY_KWH
+
+        sisa_setelah_charge = net_power - (charge_kwh / CHARGE_EFFICIENCY)
+        grid_power[h] = -sisa_setelah_charge   # ekspor jika baterai sudah penuh
+
+    else:
+        # --- KASUS 2: PV defisit -> ambil dari baterai dulu ---
+        deficit = -net_power
+        max_discharge_kwh = (soc_kwh - BATTERY_SOC_MIN * BATTERY_CAPACITY_KWH)
+        max_discharge_kwh = max(max_discharge_kwh, 0)
+        discharge_kwh = min(deficit / DISCHARGE_EFFICIENCY, max_discharge_kwh)
+        battery_power[h] = -discharge_kwh
+        soc[h + 1] = soc[h] - discharge_kwh / BATTERY_CAPACITY_KWH
+
+        sisa_defisit = deficit - (discharge_kwh * DISCHARGE_EFFICIENCY)
+        grid_power[h] = sisa_defisit            # impor dari grid jika baterai habis
+
+soc_percent = soc[1:] * 100
+
+# ---------------------------------------------------------------
+# 5. OUTPUT TEKS (ringkasan hasil simulasi / monitoring IoT)
+# ---------------------------------------------------------------
+print(f"{'Jam':<5}{'PV(kW)':<10}{'Beban(kW)':<12}{'Baterai(kW)':<14}{'Grid(kW)':<12}{'SOC(%)':<8}")
+for h in range(HOURS):
+    print(f"{h:<5}{pv_profile[h]:<10.2f}{load_profile[h]:<12.2f}"
+          f"{battery_power[h]:<14.2f}{grid_power[h]:<12.2f}{soc_percent[h]:<8.1f}")
+
+print("\nTotal energi PV harian   :", round(pv_profile.sum(), 2), "kWh")
+print("Total energi beban harian:", round(load_profile.sum(), 2), "kWh")
+print("Total impor dari grid    :", round(grid_power[grid_power > 0].sum(), 2), "kWh")
+print("Total ekspor ke grid     :", round(-grid_power[grid_power < 0].sum(), 2), "kWh")
+
+# ---------------------------------------------------------------
+# 6. DASHBOARD SEDERHANA (visualisasi monitoring)
+# ---------------------------------------------------------------
+fig, axs = plt.subplots(3, 1, figsize=(9, 10), sharex=True)
+
+axs[0].plot(t, pv_profile, label="PV (kW)", color="#f39c12", linewidth=2)
+axs[0].plot(t, load_profile, label="Beban (kW)", color="#2980b9", linewidth=2)
+axs[0].set_ylabel("Daya (kW)")
+axs[0].set_title("Profil Pembangkitan PV vs Kebutuhan Beban")
+axs[0].legend()
+axs[0].grid(alpha=0.3)
+
+axs[1].bar(t, battery_power, color=["#27ae60" if v >= 0 else "#c0392b" for v in battery_power])
+axs[1].set_ylabel("Daya Baterai (kW)")
+axs[1].set_title("Aktivitas Baterai (Hijau = Charge, Merah = Discharge)")
+axs[1].grid(alpha=0.3)
+
+axs[2].plot(t, soc_percent, color="#8e44ad", linewidth=2, marker="o")
+axs[2].axhline(BATTERY_SOC_MIN * 100, color="gray", linestyle="--", linewidth=1, label="Batas minimum SOC")
+axs[2].set_ylabel("SOC Baterai (%)")
+axs[2].set_xlabel("Jam ke-")
+axs[2].set_title("Monitoring State of Charge (SOC) Baterai")
+axs[2].set_ylim(0, 105)
+axs[2].legend()
+axs[2].grid(alpha=0.3)
+
+plt.tight_layout()
+plt.savefig("ems_dashboard.png", dpi=150)
+print("\nDashboard disimpan sebagai 'ems_dashboard.png'")
