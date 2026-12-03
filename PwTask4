@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cover Makalah - Tugas Pemrograman Web</title>
+</head>
+<body>
+
+    <center>
+        <!-- Judul Atas -->
+        <h3>
+            Tugas Pemrogaman Web<br>
+            Teknik Informatika
+        </h3>
+
+        <br>
+
+        <!-- Logo Universitas Medan Area -->
+        <img src="images/LOGO-UMA-2026.png" height="120" width="130" alt="Logo UMA" />
+
+        <br><br>
+
+        <!-- Keterangan Penyusun -->
+        <p>di susun oleh :</p>
+
+        <!-- Daftar Anggota Rata Tengah (Sesuai Gambar) -->
+        <table border="0">
+            <tr>
+                <td>
+                    <ol>
+                        <li>Nama Anggota / NPM Anggota</li>
+                        <li>Nama Anggota / NPM Anggota</li>
+                    </ol>
+                </td>
+            </tr>
+        </table>
+
+        <br><br>
+
+        <!-- Fakultas & Universitas di Bawah -->
+        <h3>
+            Fakultas Teknik<br>
+            Universitas Medan Area
+        </h3>
+    </center>
+
+</body>
+</html>
