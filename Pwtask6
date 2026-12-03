@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registrasi Mahasiswa Baru</title>
+</head>
+<body>
+
+    <table border="1" cellpadding="10" cellspacing="0" align="center">
+        <tr>
+            <td>
+                <center><b>REGISTRASI MAHASISWA BARU</b></center>
+                <br>
+                <form method="post" action="">
+                    <table border="0" cellpadding="4">
+                        <tr>
+                            <td width="230">Nama Lengkap</td>
+                            <td><input type="text" name="nama_lengkap" size="25"></td>
+                        </tr>
+                        <tr>
+                            <td>Tempat / Tanggal Lahir</td>
+                            <td><input type="text" name="ttl" size="25"></td>
+                        </tr>
+                        <tr>
+                            <td valign="top">Alamat Lengkap</td>
+                            <td><textarea name="alamat" rows="3" cols="24"></textarea></td>
+                        </tr>
+                        <tr>
+                            <td>Nomor Indentitas KTP/SIM/PASSPORT</td>
+                            <td><input type="text" name="no_identitas" size="25"></td>
+                        </tr>
+                        <tr>
+                            <td>Jenis Kelamin</td>
+                            <td>
+                                <input type="radio" name="jk" value="Laki-laki"> Laki-laki
+                                <input type="radio" name="jk" value="Perempuan"> Perempuan
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Agama</td>
+                            <td>
+                                <select name="agama">
+                                    <option value="">Pilih Agama</option>
+                                    <option value="Islam">Islam</option>
+                                    <option value="Kristen">Kristen</option>
+                                    <option value="Katolik">Katolik</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Buddha">Buddha</option>
+                                    <option value="Konghucu">Konghucu</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>No.Telp/HP</td>
+                            <td><input type="text" name="no_telp" size="25"></td>
+                        </tr>
+                        <tr>
+                            <td>Hobby</td>
+                            <td>
+                                <input type="checkbox" name="hobby[]" value="Game"> Game
+                                <input type="checkbox" name="hobby[]" value="Baca Buku"> Baca Buku
+                                <input type="checkbox" name="hobby[]" value="Jalan-jalan"> Jalan-jalan
+                                <input type="checkbox" name="hobby[]" value="Nonton"> Nonton
+                            </td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td><input type="submit" value="REGISTRASI"></td>
+                        </tr>
+                    </table>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
