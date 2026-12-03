@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html id="top">
+<head>
+    <title>Demo Navigasi, Link, List, dan Image</title>
+</head>
+<body>
+
+    <!-- Judul Utama -->
+    <h1>Demo Navigasi, Link, List, dan Image</h1>
+
+    <!-- Menu Navigasi Antar Section -->
+    <p>
+        <a href="#home">Home</a> | 
+        <a href="#fitur">Fitur</a> | 
+        <a href="#galeri">Galeri</a> | 
+        <a href="#kontak">Kontak</a>
+    </p>
+
+    <!-- Section Home -->
+    <h2 id="home">Home</h2>
+    <p>
+        Selamat datang di halaman demo HTML sederhana ini. Halaman ini menunjukkan penggunaan <b>navigasi, link, list, dan image</b>.<br>
+        Anda bisa berpindah ke bagian lain dengan mengklik tautan di atas.
+    </p>
+
+    <!-- Section Fitur -->
+    <h2 id="fitur">Fitur</h2>
+    <p>Berikut contoh penggunaan list dalam HTML:</p>
+
+    <h4>Ordered List (Daftar Berurutan)</h4>
+    <ol>
+        <li>Navigasi antar halaman</li>
+        <li>Menambahkan link internal dan eksternal</li>
+        <li>Membuat list berurutan dan tidak berurutan</li>
+        <li>Menampilkan gambar</li>
+    </ol>
+
+    <h4>Unordered List (Daftar Tidak Berurutan)</h4>
+    <ul>
+        <li>Home</li>
+        <li>Fitur</li>
+        <li>Galeri</li>
+        <li>Kontak</li>
+    </ul>
+
+    <p>Contoh <a href="https://www.hukumonline.com" target="_blank">link eksternal</a> ke situs hukum.</p>
+
+    <!-- Section Galeri -->
+    <h2 id="galeri">Galeri</h2>
+    <p>Berikut contoh menampilkan gambar dalam HTML:</p>
+    <img src="images/syaw.jpeg" width="350" alt="Roblox" />
+    <p>Keterangan: Lagi meluapkan amarah (sumber: pinterest)</p>
+
+    <!-- Section Kontak -->
+    <h2 id="kontak">Kontak</h2>
+    <p>Jika ini adalah bagian tugas, silakan tambahkan data kontak atau informasi tambahan di sini.</p>
+    <p><a href="#top">Kembali ke atas halaman</a>.</p>
+
+</body>
+</html>
