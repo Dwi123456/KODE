@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Praktikum 10 - Luas &amp; Keliling Persegi Panjang</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f6f9;
+        }
+        .panel-wrapper {
+            width: 480px;
+            margin: 0 auto;
+            border: 1px solid #999;
+            background-color: #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        #bar-panel {
+            background-color: #e6ecf5;
+            padding: 10px 14px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 1px solid #999;
+            user-select: none;
+        }
+        #bar-panel:hover {
+            background-color: #d6e1f2;
+        }
+        #isi-panel {
+            display: none;
+            padding: 18px 20px;
+        }
+        .form-row {
+            margin-bottom: 12px;
+        }
+        .form-row label {
+            display: inline-block;
+            width: 145px;
+            font-size: 14px;
+        }
+        .form-row input {
+            padding: 5px 8px;
+            width: 150px;
+            border: 1px solid #888;
+            border-radius: 3px;
+        }
+        .btn-group {
+            margin: 14px 0 16px 149px;
+        }
+        .btn-group button {
+            padding: 6px 14px;
+            margin-right: 6px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .hasil-teks {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .hasil-teks span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="panel-wrapper">
+        <div id="bar-panel">Klik Panel</div>
+
+        <div id="isi-panel">
+            <div class="form-row">
+                <label for="panjang">Masukkan Panjang :</label>
+                <input type="number" id="panjang" step="any">
+            </div>
+
+            <div class="form-row">
+                <label for="lebar">Masukkan Lebar :</label>
+                <input type="number" id="lebar" step="any">
+            </div>
+
+            <div class="btn-group">
+                <button type="button" id="btn-hitung">HITUNG</button>
+                <button type="button" id="btn-reset">RESET</button>
+            </div>
+
+            <div class="hasil-teks">
+                Luas : <span id="nilai_luas">-</span> dan Keliling : <span id="nilai_keliling">-</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Posisi awal panel tertutup (diatur lewat CSS display: none)
+            // Buka / tutup form saat bar panel diklik
+            $("#bar-panel").click(function() {
+                $("#isi-panel").slideToggle("fast");
+            });
+
+            // Menghitung luas dan keliling persegi panjang
+            $("#btn-hitung").click(function() {
+                const panjang = parseFloat($("#panjang").val());
+                const lebar = parseFloat($("#lebar").val());
+
+                if (isNaN(panjang) || isNaN(lebar)) {
+                    alert("Harap masukkan nilai panjang dan lebar terlebih dahulu!");
+                    return;
+                }
+
+                const luas = panjang * lebar;
+                const keliling = 2 * (panjang + lebar);
+
+                $("#nilai_luas").text(luas);
+                $("#nilai_keliling").text(keliling);
+            });
+
+            // Mengosongkan input dan mengembalikan teks hasil
+            $("#btn-reset").click(function() {
+                $("#panjang").val("");
+                $("#lebar").val("");
+                $("#nilai_luas").text("-");
+                $("#nilai_keliling").text("-");
+            });
+        });
+    </script>
+
+</body>
+</html>
