@@ -1,0 +1,110 @@
+/* Mengatur gaya dasar untuk seluruh halaman */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #eef2f7;
+    color: #1f2937;
+}
+
+.container {
+    max-width: 600px;
+    margin: 24px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Gaya header dengan tema biru tua */
+header {
+    text-align: center;
+    background-color: #1e3a8a;
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Gaya untuk gambar profil dan efek hover */
+.profile-picture {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.profile-picture img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #1e3a8a;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-picture img:hover {
+    transform: scale(1.05);
+    border-color: #0284c7;
+    box-shadow: 0 10px 22px rgba(2, 132, 199, 0.3);
+}
+
+/* Gaya untuk informasi profil */
+.profile-info {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.profile-info h2 {
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+.profile-info p {
+    color: #4b5563;
+    line-height: 1.6;
+    margin: 6px 0;
+}
+
+/* Gaya untuk link dan ikon media sosial */
+.social-links {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.social-links h3 {
+    color: #1e3a8a;
+    margin-bottom: 12px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #1e3a8a;
+    background-color: #eff6ff;
+    padding: 7px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 4px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.social-links a:hover {
+    background-color: #1e3a8a;
+    color: #ffffff;
+}
+
+.social-icon {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.social-links a:hover .social-icon {
+    background-color: #ffffff;
+    color: #1e3a8a;
+}
