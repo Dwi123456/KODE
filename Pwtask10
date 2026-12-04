@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Praktikum 10 - Menghitung Indeks Prestasi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 40px;
+        }
+        .card {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 24px 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 24px;
+            font-size: 20px;
+        }
+        .grid-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 28px;
+        }
+        .form-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .form-group label {
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        .form-group input {
+            width: 130px;
+            padding: 6px 8px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .button-group {
+            text-align: center;
+            margin: 22px 0;
+        }
+        .button-group button {
+            padding: 7px 18px;
+            margin: 0 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid #888;
+            border-radius: 4px;
+            background-color: #f0f0f0;
+        }
+        .button-group button:hover {
+            background-color: #e2e2e2;
+        }
+        .result-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .result-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .result-item label {
+            font-size: 14px;
+        }
+        .result-item input {
+            padding: 6px 8px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            background-color: #f9f9f9;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        #ip {
+            width: 75px;
+            text-align: center;
+        }
+        #keterangan {
+            width: 220px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Menghitung Indeks Prestasi</h2>
+
+        <form id="formIP">
+            <div class="grid-form">
+                <div class="form-group">
+                    <label for="quiz">Nilai Quiz 10%</label>
+                    <input type="number" id="quiz" min="0" max="100" step="any" required>
+                </div>
+                <div class="form-group">
+                    <label for="uts">Nilai UTS 30%</label>
+                    <input type="number" id="uts" min="0" max="100" step="any" required>
+                </div>
+                <div class="form-group">
+                    <label for="tugas">Nilai Tugas 20%</label>
+                    <input type="number" id="tugas" min="0" max="100" step="any" required>
+                </div>
+                <div class="form-group">
+                    <label for="uas">Nilai UAS 40%</label>
+                    <input type="number" id="uas" min="0" max="100" step="any" required>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" onclick="hitungIP()">HITUNG</button>
+                <button type="reset">RESET</button>
+            </div>
+
+            <div class="result-group">
+                <div class="result-item">
+                    <label for="ip">Index Prestasi :</label>
+                    <input type="text" id="ip" readonly>
+                </div>
+                <div class="result-item">
+                    <label for="keterangan">Agregat &amp; Keterangan:</label>
+                    <input type="text" id="keterangan" readonly>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function hitungIP() {
+            const quiz = parseFloat(document.getElementById("quiz").value);
+            const tugas = parseFloat(document.getElementById("tugas").value);
+            const uts = parseFloat(document.getElementById("uts").value);
+            const uas = parseFloat(document.getElementById("uas").value);
+
+            if (isNaN(quiz) || isNaN(tugas) || isNaN(uts) || isNaN(uas)) {
+                alert("Harap isi semua komponen nilai terlebih dahulu!");
+                return;
+            }
+
+            // Menghitung total nilai berdasarkan persentase bobot masing-masing
+            const total = (quiz * 0.10) + (tugas * 0.20) + (uts * 0.30) + (uas * 0.40);
+            let agregat = "";
+            let ket = "";
+
+            if (total >= 80) {
+                agregat = "A";
+                ket = "Lulus Sangat Baik";
+            } else if (total >= 65) {
+                agregat = "B";
+                ket = "Lulus Dengan Baik";
+            } else if (total >= 55) {
+                agregat = "C";
+                ket = "Lulus dengan Cukup";
+            } else if (total >= 40) {
+                agregat = "D";
+                ket = "Lulus dengan Kurang";
+            } else {
+                agregat = "E";
+                ket = "Tidak Lulus";
+            }
+
+            document.getElementById("ip").value = total.toFixed(2);
+            document.getElementById("keterangan").value = agregat + " - " + ket;
+        }
+    </script>
+
+</body>
+</html>
