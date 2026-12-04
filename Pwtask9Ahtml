@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Diri</title>
+    <link rel="stylesheet" href="css9A.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Profil Diri</h1>
+        </header>
+
+        <section class="profile-picture">
+            <img src="images/Aku sekarang Kejam.jpeg" alt="Foto Profil">
+        </section>
+
+        <section class="profile-info">
+            <h2>Dwi Pranata</h2>
+            <p>Mahasiswa Teknik Informatika yang tertarik pada pengembangan web, pemrograman, dan cybersecurity.</p>
+            <p>Email: dhuwi221@gmail.com</p>
+            <p>Telepon: +62 823 7371 7010</p>
+        </section>
+
+        <section class="social-links">
+            <h3>Temukan Saya di</h3>
+            <a href="https://github.com/Dwi123456" target="_blank">
+                <span class="social-icon">in</span>LinkedIn
+            </a>
+            <a href="https://github.com/Dwi123456" target="_blank">
+                <span class="social-icon">&lt;/&gt;</span>GitHub
+            </a>
+            <a href="https://www.instagram.com/du.rnta/" target="_blank">
+                <span class="social-icon">IG</span>Instagram
+            </a>
+        </section>
+    </div>
+</body>
+</html>
